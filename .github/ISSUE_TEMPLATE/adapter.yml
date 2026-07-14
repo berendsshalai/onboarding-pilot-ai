@@ -1,0 +1,7 @@
+name: Adapter request
+description: Propose a source adapter.
+body:
+  - type: textarea
+    id: adapter
+    attributes: {label: Adapter}
+    validations: {required: true}

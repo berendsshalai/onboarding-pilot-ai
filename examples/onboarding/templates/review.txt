@@ -1,0 +1,6 @@
+Review onboarding intake for {{ participant_name }}.
+
+Programme: {{ programme }}
+Preferred location: {{ location }}
+
+This is synthetic demonstration data. Human review is required for consequential decisions.

@@ -1,0 +1,7 @@
+name: Workflow example
+description: Propose a synthetic workflow example.
+body:
+  - type: textarea
+    id: example
+    attributes: {label: Example}
+    validations: {required: true}

@@ -1,0 +1,1 @@
+Ticket {{ record_id }} requires {{ priority }} priority review: {{ summary }}.

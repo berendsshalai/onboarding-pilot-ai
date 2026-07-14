@@ -1,138 +1,140 @@
 # Onboarding Pilot AI
 
-Onboarding Pilot AI is a privacy-conscious Python workflow automation showcase for monitoring synthetic onboarding intake rows, mapping structured participant data, routing records to the right review recipients, and generating dry-run onboarding follow-up emails.
+Onboarding Pilot AI is a privacy-conscious, configuration-driven Python framework for converting structured records into validated, routed, templated and auditable email workflows.
 
 ## Overview
 
-This public edition demonstrates a local onboarding management workflow with mock Google Sheets input, a synthetic recipient directory, deterministic row mapping, location routing, email rendering, and state tracking for processed records.
+The project provides a reusable engine for CSV, JSON, Excel and optional Google Sheets sources; declarative YAML workflows; header-based mapping; safe rules; recipient routing; Jinja2 templates; dry-run delivery; transport adapters; SQLite state; idempotency; and a transactional outbox.
 
-The repository is designed as a sanitized public portfolio edition. Live integrations are disabled by default and all included records are synthetic.
+## Why the Project Changed
+
+The first public edition was an onboarding showcase. This branch generalizes the design into a community framework while preserving onboarding as a complete example workflow.
 
 ## Core Capabilities
 
-- Maps structured onboarding intake rows from configurable spreadsheet-style columns.
-- Reads synthetic recipient and location-routing data from a local JSON fixture.
-- Supports mock Google Sheets rows for local demonstration.
-- Generates plain-text and HTML onboarding review emails.
-- Tracks processed rows by fingerprint to avoid duplicate sends.
-- Runs in dry-run mode by default, with no live email delivery.
-- Includes unit tests for mapping, routing, email building, recipient override logic, and state management.
+- YAML workflow configuration validated by JSON Schema.
+- Header-based mapping with aliases, type conversion and required fields.
+- Safe rule evaluation without arbitrary code execution.
+- Configurable routing to direct recipients and recipient groups.
+- Jinja2 rendering with autoescaping and `StrictUndefined`.
+- Mock, filesystem, SMTP and Outlook transport adapters.
+- SQLite state, idempotency, outbox and retry/dead-letter foundations.
+- Privacy-safe logging helpers and redaction utilities.
 
-## Public Showcase Scope
+## Use Cases
 
-This edition includes interfaces for Google Sheets and email delivery, but the default configuration uses local mock data. External integrations require your own credentials and explicit configuration.
+Education administration, customer support, recruitment and onboarding, event registration, sales follow-up, project reporting, volunteer coordination, membership administration, invoice reminders, inventory alerts and internal approvals.
 
-Excluded from this public edition:
-
-- Real credentials, service-account files, tokens, and environment values.
-- Real spreadsheets, documents, screenshots, logs, exports, and databases.
-- Employer, client, supplier, or company-specific branding.
-- Live private integrations or production endpoints.
-
-## System Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-    A["Synthetic intake rows"] --> B["Row mapper"]
-    C["Synthetic recipient directory"] --> D["Location router"]
-    B --> E["Onboarding email builder"]
-    D --> E
-    E --> F["Dry-run or mock email sender"]
-    B --> G["State manager"]
-    G --> H["Processed-row ledger"]
+    A[Source Adapter] --> B[Schema Mapping]
+    B --> C[Validation]
+    C --> D[Transformations]
+    D --> E[Rule Engine]
+    E --> F[Recipient Router]
+    F --> G[Jinja Renderer]
+    G --> H[Safety Validator]
+    H --> I[Transactional Outbox]
+    I --> J[Transport Adapter]
+    J --> K[SQLite Audit State]
 ```
 
-## Technology Stack
-
-- Python 3.11+
-- pytest
-- python-dotenv
-- openpyxl for optional local workbook support
-- Google Sheets API client libraries for opt-in external integration
-- Standard-library SMTP email support and optional Windows Outlook automation
-
-## Project Structure
-
-```text
-.
-|-- app.py
-|-- config/
-|-- docs/
-|-- samples/
-|-- src/
-|-- templates/
-|-- tests/
-|-- README.md
-|-- SECURITY.md
-|-- PRIVACY.md
-|-- NOTICE.md
-|-- LICENSE.md
-|-- requirements.txt
-`-- .env.example
-```
-
-## Local Installation
+## Quick Start
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -e ".[dev,excel]"
+onboarding-pilot validate examples/onboarding/workflow.yml
+onboarding-pilot preview examples/onboarding/workflow.yml
+onboarding-pilot run examples/onboarding/workflow.yml --once
 ```
 
-## Environment Configuration
+## Installation
 
-Copy `.env.example` to `.env` for local experimentation. The checked-in defaults use synthetic fixtures:
-
-```dotenv
-DRY_RUN=true
-EMAIL_METHOD=mock
-MOCK_GOOGLE_SHEET_JSON=samples/mock_google_sheet_rows.json
-RECIPIENT_WORKBOOK=samples/recipient_directory.json
-```
-
-Use nonfunctional placeholders only in examples. Never commit real credentials or records.
-
-## Running the Application
+The package supports Python 3.11, 3.12 and 3.13. Optional integrations are installed through extras:
 
 ```powershell
-python app.py
+pip install -e ".[excel,google,outlook,dev]"
 ```
 
-The default run uses local synthetic data and dry-run email output. Live Google Sheets, SMTP, or Outlook delivery must be deliberately configured with your own credentials outside the repository.
+## Creating a Workflow
 
-## Running Tests
+Run `onboarding-pilot init` to create a starter workflow using synthetic data. Workflow files are declarative YAML and cannot execute Python code.
+
+## Workflow Configuration
+
+Workflows define identity, source adapter, header mapping, conditions, routing, templates, delivery transport, safety limits, state and idempotency.
+
+## Source Adapters
+
+Core adapters: `json`, `csv`, `excel` and optional `google_sheets`. Google Sheets is read-only and requires local credentials supplied outside the repository.
+
+## Routing Rules
+
+Routes can use direct recipient templates, fixed groups, conditional rules, defaults, recipient deduplication, recipient limits and domain allowlists.
+
+## Email Templates
+
+Templates use Jinja2 with autoescaping, strict missing-variable handling and safe filters such as `format_date`, `default_text`, `join_values`, `mask_email` and `mask_phone`.
+
+## Delivery Transports
+
+`mock` is the default demonstration transport. `filesystem` writes local `.eml` files to ignored output folders. `smtp` and `outlook` are opt-in live transports.
+
+## Dry-Run and Live-Delivery Safety
+
+Live delivery requires workflow safety settings and explicit CLI authorization. Tests and examples use mock or filesystem delivery only.
+
+## Privacy Model
+
+Fixtures are synthetic and use `.invalid` domains. Logs avoid raw message bodies and include hashing/redaction helpers for identifiers and sensitive fields.
+
+## State and Idempotency
+
+SQLite is the default state backend. It stores record fingerprints, hashed source identifiers, outbox rows and dead-letter metadata without raw record fields by default.
+
+## Example Workflows
+
+- `examples/onboarding`
+- `examples/invoice-reminders`
+- `examples/course-registration`
+- `examples/event-confirmations`
+- `examples/customer-support-routing`
+- `examples/volunteer-coordination`
+
+## CLI Reference
+
+Commands: `init`, `validate`, `preview`, `run --once`, `run --watch`, `doctor`, `replay` and `migrate-state`.
+
+## Testing
 
 ```powershell
-pytest
+ruff format --check .
+ruff check .
+mypy src
+pytest --cov=onboarding_pilot --cov-report=term-missing
+bandit -r src
+pip-audit
+python -m build
 ```
 
-## Security and Privacy Design
+## Plugin Development
 
-- Dry-run and mock delivery are the public defaults.
-- Live credentials are not included and are not required for tests.
-- Processed rows are tracked locally in `data/processed_rows.json`, which is ignored by Git.
-- Public sample data uses reserved `.invalid` email domains and generic names.
-- External integrations are opt-in and should be configured only in local `.env` files.
+Adapters and transports implement small protocols under `onboarding_pilot.adapters`. New integrations must keep external credentials outside workflow files and default to safe behavior.
 
-## Synthetic Demonstration Data
+## Security
 
-All sample participants, recipients, locations, brands, and records are synthetic. They are included only to demonstrate workflow behavior.
+Never submit secrets, personal data or organizational records in public issues or pull requests. See `SECURITY.md`.
 
-## Known Limitations
+## Contributing
 
-- The showcase does not include a hosted user interface.
-- AI-provider calls are not included in this sanitized edition.
-- Live integrations require independent setup and your own credentials.
-- The email template is intentionally generic and does not include private branding.
-
-## Responsible Use
-
-Do not use this repository with real personal, applicant, employee, customer, or organizational data unless you have independently implemented appropriate privacy, security, access-control, consent, and legal review processes.
-
-## Independence and Non-Affiliation
-
-This repository is an independent software demonstration. It does not represent, imply affiliation with, or claim endorsement by any employer, client, company, institution, professional group, or third party.
+Synthetic data, tests and documentation are required for contributions. See `CONTRIBUTING.md`.
 
 ## Licence
 
-This repository is source-available for public evaluation and portfolio review under the reserved-rights notice in `LICENSE.md`. It is not an OSI-approved open-source licence.
+Licensed under the Apache License, Version 2.0.
+
+## Independence and Non-Affiliation
+
+This project is independently maintained and does not represent or imply affiliation with any employer, client, company, institution, professional group or third party.

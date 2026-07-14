@@ -1,0 +1,18 @@
+version: 1
+workflow: {id: event-confirmation, name: Event Confirmation}
+source: {adapter: json, options: {path: sample-input.json}}
+mapping:
+  mode: headers
+  fields:
+    record_id: {headers: [Registration ID], required: true}
+    recipient_name: {headers: [Name], required: true}
+    recipient_email: {headers: [Email Address], type: email, required: true, sensitive: true}
+    event_name: {headers: [Event], required: true}
+    event_date: {headers: [Event Date], type: date, required: true}
+    status: {headers: [Status], required: true}
+conditions: {all: [{field: status, operator: equals, value: Approved}]}
+routing: {default: {to: ["{{ recipient_email }}"]}}
+template: {subject: "Registration confirmed: {{ event_name }}", text: templates/confirmation.txt, html: templates/confirmation.html}
+delivery: {transport: mock}
+safety: {live_enabled: false, maximum_messages_per_run: 25, maximum_recipients_per_message: 5, allowed_recipient_domains: [example.invalid]}
+state: {path: data/onboarding-pilot.db}

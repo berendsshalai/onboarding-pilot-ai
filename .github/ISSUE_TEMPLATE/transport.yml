@@ -1,0 +1,7 @@
+name: Transport request
+description: Propose a delivery transport.
+body:
+  - type: textarea
+    id: transport
+    attributes: {label: Transport}
+    validations: {required: true}

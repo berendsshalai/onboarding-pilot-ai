@@ -1,0 +1,7 @@
+name: Bug report
+description: Report a reproducible issue without private data.
+body:
+  - type: textarea
+    id: description
+    attributes: {label: Description}
+    validations: {required: true}

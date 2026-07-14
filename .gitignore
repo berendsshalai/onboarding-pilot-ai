@@ -22,6 +22,9 @@ private/
 *.dump
 *.bak
 data/
+logs/
+previews/
+outbox/
 uploads/
 exports/
 backups/
@@ -47,8 +50,12 @@ out/
 coverage/
 htmlcov/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
 __pycache__/
 *.py[cod]
+*.egg-info/
 
 # IDE and operating-system files
 .vscode/
@@ -70,3 +77,4 @@ docker-compose.override.yml
 
 # Source maps and generated bundles
 *.map
+*.eml

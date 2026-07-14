@@ -1,0 +1,72 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+secrets/
+credentials/
+private/
+
+# Certificates and keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Local databases and data
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+data/
+uploads/
+exports/
+backups/
+
+# Logs and runtime files
+*.log
+logs/
+tmp/
+temp/
+.cache/
+
+# Dependency directories
+node_modules/
+vendor/
+.venv/
+venv/
+env/
+
+# Build and test output
+dist/
+build/
+out/
+coverage/
+htmlcov/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# IDE and operating-system files
+.vscode/
+.idea/
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local package and deployment configuration
+.npmrc
+.pypirc
+pip.conf
+docker-compose.override.yml
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Source maps and generated bundles
+*.map

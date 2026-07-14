@@ -15,6 +15,9 @@ The project provides a reusable engine for CSV, JSON, Excel and optional Google 
   <a href="https://x.com/berendsshalai">
     <img src="docs/assets/social-x.svg" alt="X" height="44">
   </a>
+  <a href="https://www.instagram.com/berendsshalai?igsh=ZDUwd2Zkb3dsOGlr&utm_source=qr">
+    <img src="docs/assets/social-instagram.svg" alt="Instagram" height="44">
+  </a>
   <a href="https://bit.ly/3sA5312">
     <img src="docs/assets/social-easy-equities.svg" alt="Easy Equities" height="44">
   </a>

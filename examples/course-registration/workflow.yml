@@ -1,0 +1,17 @@
+version: 1
+workflow: {id: course-registration, name: Course Registration}
+source: {adapter: json, options: {path: sample-input.json}}
+mapping:
+  mode: headers
+  fields:
+    record_id: {headers: [Registration ID], required: true}
+    recipient_email: {headers: [Student Email], type: email, required: true, sensitive: true}
+    student_name: {headers: [Student Name], required: true}
+    course_name: {headers: [Course], required: true}
+    status: {headers: [Status], required: true}
+conditions: {all: [{field: status, operator: equals, value: Approved}]}
+routing: {default: {to: ["{{ recipient_email }}"], cc: ["course.office@example.invalid"]}}
+template: {subject: "Course registration approved: {{ course_name }}", text: templates/message.txt, html: templates/message.html}
+delivery: {transport: mock}
+safety: {live_enabled: false, maximum_messages_per_run: 25, maximum_recipients_per_message: 5, allowed_recipient_domains: [example.invalid]}
+state: {path: data/onboarding-pilot.db}

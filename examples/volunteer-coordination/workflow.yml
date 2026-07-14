@@ -1,0 +1,16 @@
+version: 1
+workflow: {id: volunteer-coordination, name: Volunteer Coordination}
+source: {adapter: json, options: {path: sample-input.json}}
+mapping:
+  mode: headers
+  fields:
+    record_id: {headers: [Volunteer ID], required: true}
+    volunteer_name: {headers: [Volunteer Name], required: true}
+    recipient_email: {headers: [Email], type: email, required: true, sensitive: true}
+    availability: {headers: [Availability], type: list, required: true}
+    shift: {headers: [Shift], required: true}
+routing: {default: {to: ["{{ recipient_email }}"], cc: ["volunteer.team@example.invalid"]}}
+template: {subject: "Volunteer shift: {{ shift }}", text: templates/message.txt, html: templates/message.html}
+delivery: {transport: mock}
+safety: {live_enabled: false, maximum_messages_per_run: 25, maximum_recipients_per_message: 5, allowed_recipient_domains: [example.invalid]}
+state: {path: data/onboarding-pilot.db}

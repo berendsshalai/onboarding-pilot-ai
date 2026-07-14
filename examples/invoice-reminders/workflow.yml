@@ -1,0 +1,18 @@
+version: 1
+workflow: {id: invoice-reminders, name: Invoice Reminders}
+source: {adapter: json, options: {path: sample-input.json}}
+mapping:
+  mode: headers
+  fields:
+    record_id: {headers: [Invoice ID], required: true}
+    recipient_email: {headers: [Email], type: email, required: true, sensitive: true}
+    customer_name: {headers: [Customer Name], required: true}
+    due_date: {headers: [Due Date], type: date, required: true}
+    amount_due: {headers: [Amount Due], type: decimal, required: true}
+    status: {headers: [Status], required: true}
+conditions: {all: [{field: status, operator: equals, value: Overdue}]}
+routing: {default: {to: ["{{ recipient_email }}"]}}
+template: {subject: "Reminder for {{ record_id }}", text: templates/message.txt, html: templates/message.html}
+delivery: {transport: mock}
+safety: {live_enabled: false, maximum_messages_per_run: 25, maximum_recipients_per_message: 5, allowed_recipient_domains: [example.invalid]}
+state: {path: data/onboarding-pilot.db}

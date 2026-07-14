@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onboarding-pilot-ai"
+version = "2.0.0"
+description = "Privacy-conscious, configuration-driven email workflow automation framework."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+keywords = ["email-workflow", "workflow-automation", "privacy", "jinja2", "yaml"]
+dependencies = [
+  "Jinja2>=3.1.4",
+  "PyYAML>=6.0.2",
+  "jsonschema>=4.22.0"
+]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1.2"]
+google = ["google-api-python-client>=2.130.0", "google-auth>=2.29.0"]
+outlook = ["pywin32>=306; platform_system == 'Windows'"]
+dev = [
+  "bandit>=1.7.9",
+  "build>=1.2.1",
+  "mypy>=1.10.0",
+  "pip-audit>=2.7.3",
+  "pytest>=8.2.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.5.0"
+]
+
+[project.scripts]
+onboarding-pilot = "onboarding_pilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+onboarding_pilot = ["schemas/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+exclude = ["examples/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=onboarding_pilot --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["onboarding_pilot"]

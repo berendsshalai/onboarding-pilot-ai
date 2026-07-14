@@ -1,17 +1,16 @@
 # Architecture
 
-Onboarding Pilot AI is organized as a small Python workflow service.
+Onboarding Pilot AI is a configuration-driven email workflow framework.
 
-## Data Flow
+## Runtime Flow
 
-1. `GoogleSheetsClient` reads either synthetic JSON rows or an opt-in Google Sheets integration.
-2. `row_mapper` maps spreadsheet-style columns into a normalized participant record.
-3. `RecipientWorkbook` reads either a synthetic JSON recipient directory or an optional local workbook.
-4. `ClosestStoreLookup` routes a participant to relevant synthetic locations.
-5. `email_builder` renders a review email from the participant and routing result.
-6. `EmailSender` uses dry-run or mock delivery by default.
-7. `StateManager` records row fingerprints to avoid repeat processing.
+1. A source adapter fetches structured records.
+2. Header mapping normalizes fields and applies type conversion.
+3. Conditions decide whether a record should produce a message.
+4. Routing rules resolve `to`, `cc` and `bcc` recipients.
+5. Jinja2 templates render subject, text and optional HTML bodies.
+6. Delivery safety validates transport and recipient limits.
+7. SQLite state records fingerprints and outbox metadata.
+8. A transport adapter performs mock, filesystem or explicitly authorized live delivery.
 
-## Integration Boundaries
-
-External Google Sheets and email delivery are extension points. The public defaults do not connect to live services.
+The core package uses generic terms such as record, workflow, source, recipient and message. The onboarding workflow is preserved only as an example.

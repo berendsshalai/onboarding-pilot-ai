@@ -1,0 +1,45 @@
+version: 1
+workflow:
+  id: onboarding-review
+  name: Onboarding Review
+  description: Routes synthetic onboarding intake records for human review.
+source:
+  adapter: json
+  options:
+    path: sample-input.json
+mapping:
+  mode: headers
+  on_invalid: stop
+  fingerprint_fields: [record_id, status]
+  fields:
+    record_id: {headers: [Record ID], required: true}
+    participant_name: {headers: [Participant Name], required: true}
+    recipient_email: {headers: [Email Address], type: email, required: true, sensitive: true}
+    status: {headers: [Status], required: true}
+    location: {headers: [Preferred Location], required: true}
+    programme: {headers: [Programme], required: true}
+conditions:
+  all:
+    - field: status
+      operator: equals
+      value: Ready for Review
+routing:
+  recipient_groups:
+    onboarding-review:
+      - review.team@example.invalid
+  default:
+    to:
+      - group: onboarding-review
+template:
+  subject: "Onboarding review: {{ participant_name }}"
+  text: templates/review.txt
+  html: templates/review.html
+delivery:
+  transport: mock
+safety:
+  live_enabled: false
+  maximum_messages_per_run: 25
+  maximum_recipients_per_message: 5
+  allowed_recipient_domains: [example.invalid]
+state:
+  path: data/onboarding-pilot.db

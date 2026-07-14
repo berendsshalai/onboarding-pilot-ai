@@ -6,6 +6,20 @@ Onboarding Pilot AI is a privacy-conscious, configuration-driven Python framewor
 
 The project provides a reusable engine for CSV, JSON, Excel and optional Google Sheets sources; declarative YAML workflows; header-based mapping; safe rules; recipient routing; Jinja2 templates; dry-run delivery; transport adapters; SQLite state; idempotency; and a transactional outbox.
 
+## Check Out My Socials
+
+<p>
+  <a href="https://linkedin.com/in/sha-lai-berends">
+    <img src="docs/assets/social-linkedin.svg" alt="LinkedIn" height="44">
+  </a>
+  <a href="https://x.com/berendsshalai">
+    <img src="docs/assets/social-x.svg" alt="X" height="44">
+  </a>
+  <a href="https://bit.ly/3sA5312">
+    <img src="docs/assets/social-easy-equities.svg" alt="Easy Equities" height="44">
+  </a>
+</p>
+
 ## Why the Project Changed
 
 The first public edition was an onboarding showcase. This branch generalizes the design into a community framework while preserving onboarding as a complete example workflow.

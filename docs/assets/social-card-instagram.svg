@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230" viewBox="0 0 720 230" role="img" aria-labelledby="title desc">
+  <title id="title">Instagram</title>
+  <desc id="desc">Social card for Sha-Lai Berends on Instagram.</desc>
+  <defs>
+    <linearGradient id="ig" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#833ab4"/>
+      <stop offset="0.5" stop-color="#fd1d1d"/>
+      <stop offset="1" stop-color="#fcb045"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="718" height="228" rx="20" fill="#ffffff" stroke="#cbd9ee"/>
+  <rect x="28" y="28" width="50" height="50" rx="13" fill="url(#ig)"/>
+  <text x="53" y="60" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#ffffff">IG</text>
+  <text x="660" y="48" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#526987">05 / 07</text>
+  <text x="28" y="118" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#115cff">VISUAL JOURNAL</text>
+  <text x="28" y="154" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#061d46">Instagram</text>
+  <text x="28" y="181" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#115cff">@berendsshalai</text>
+  <text x="28" y="206" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#526987">Visual notes, project moments and creative work beyond the interface.</text>
+</svg>

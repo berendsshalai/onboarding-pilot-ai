@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230" viewBox="0 0 720 230" role="img" aria-labelledby="title desc">
+  <title id="title">Facebook</title>
+  <desc id="desc">Social card for Sha-Lai Berends on Facebook.</desc>
+  <rect x="1" y="1" width="718" height="228" rx="20" fill="#ffffff" stroke="#cbd9ee"/>
+  <rect x="28" y="28" width="50" height="50" rx="13" fill="#0a66c2"/>
+  <text x="53" y="61" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#ffffff">f</text>
+  <text x="660" y="48" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#526987">04 / 07</text>
+  <text x="28" y="118" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#115cff">COMMUNITY PROFILE</text>
+  <text x="28" y="154" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#061d46">Facebook</text>
+  <text x="28" y="181" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#115cff">Sha-Lai Berends</text>
+  <text x="28" y="206" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#526987">Community updates and a personal view of the work in motion.</text>
+</svg>
